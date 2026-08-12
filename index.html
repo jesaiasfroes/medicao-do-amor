@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Medidor de Saudade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sky" aria-hidden="true">
+  <span class="star s1"></span>
+  <span class="star s2"></span>
+  <span class="star s3"></span>
+  <span class="star s4"></span>
+  <span class="star s5"></span>
+  <span class="star s6"></span>
+</div>
+
+<main class="app">
+
+  <!-- TELA 1: INÍCIO -->
+  <section id="screen-start" class="screen is-active">
+    <div class="card">
+      <span class="eyebrow">medidor oficial de saudade</span>
+      <h1 class="title">Nível de saudade<br>do seu amor</h1>
+      <p class="subtitle">Toque em iniciar para calcular o quanto você sente falta de quem ama.</p>
+
+      <div class="meter" id="meter-start">
+        <div class="meter-bars" id="bars-start">
+          <span class="bar" style="--h:12%"></span>
+          <span class="bar" style="--h:18%"></span>
+          <span class="bar" style="--h:24%"></span>
+          <span class="bar" style="--h:30%"></span>
+          <span class="bar" style="--h:38%"></span>
+          <span class="bar" style="--h:46%"></span>
+        </div>
+        <div class="meter-baseline"></div>
+      </div>
+
+      <button class="btn" id="btnStart">
+        <span>iniciar medição</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- TELA 2: RESULTADO PARCIAL -->
+  <section id="screen-retry" class="screen">
+    <div class="card">
+      <span class="eyebrow">resultado da medição</span>
+
+      <div class="result-ring" id="ring-retry">
+        <svg viewBox="0 0 140 140" class="ring-svg">
+          <circle cx="70" cy="70" r="60" class="ring-track"/>
+          <circle cx="70" cy="70" r="60" class="ring-progress" id="ringProgressRetry"/>
+        </svg>
+        <div class="ring-label">
+          <span class="ring-percent" id="retryPercent">0%</span>
+        </div>
+      </div>
+
+      <p class="result-msg" id="retryMsg">só isso? tenta mais uma vez — a saudade dela é maior que isso.</p>
+
+      <button class="btn" id="btnRetry">
+        <span>tentar novamente</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 4v6h6M20 20v-6h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 15a8 8 0 0 0 14.8 2.9M19.5 9A8 8 0 0 0 4.7 6.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- TELA 3: RESULTADO COMPLETO -->
+  <section id="screen-complete" class="screen">
+    <div class="card card--complete">
+      <div class="hearts-burst" id="heartsBurst" aria-hidden="true"></div>
+
+      <span class="eyebrow eyebrow--gold">medição completa</span>
+
+      <div class="result-ring result-ring--full" id="ring-complete">
+        <svg viewBox="0 0 140 140" class="ring-svg">
+          <circle cx="70" cy="70" r="60" class="ring-track"/>
+          <circle cx="70" cy="70" r="60" class="ring-progress ring-progress--full" id="ringProgressComplete"/>
+        </svg>
+        <div class="ring-label">
+          <span class="ring-percent ring-percent--full">100%</span>
+        </div>
+      </div>
+
+      <p class="result-msg">você atingiu o nível máximo de saudade</p>
+      <p class="love-note">te amo, minha futura esposa 'LUANA'</p>
+
+      <button class="btn btn--ghost" id="btnReset">
+        <span>medir de novo</span>
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
